@@ -70,43 +70,50 @@ fun MainUI() {
             }
         }
     }
-        var currentImage by remember { mutableStateOf(R.drawable.rengoku1) }
-        LaunchedEffect(Unit) {
-            while (true) {
-                delay(500) // tiempo entre cambios (en milisegundos)
-                currentImage = if (currentImage == R.drawable.rengoku1) {
-                    R.drawable.rengoku2
-                } else {
-                    R.drawable.rengoku1
-                }
+    var currentImage by remember { mutableStateOf(R.drawable.rengoku1) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(500) // tiempo entre cambios (en milisegundos)
+            currentImage = if (currentImage == R.drawable.rengoku1) {
+                R.drawable.rengoku2
+            } else {
+                R.drawable.rengoku1
             }
         }
-    Box(modifier = Modifier.wrapContentSize().background(color = Color(0xFFFFEFD0))){
-    Column(
-        modifier = Modifier.fillMaxSize()
-            .padding(22.dp)
-            .clip(RoundedCornerShape(24.dp))
-            .paint(
-                painter = painterResource(id = currentImage),
-                contentScale = ContentScale.Crop
-            ),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Box(modifier = Modifier.weight(7f)
-            .padding(0.dp,80.dp,0.dp,0.dp)
-            //,            contentAlignment = Alignment.Center)
-        ){
-            FormattedTime(localTime.hour, localTime.minute)
-        }
-        Box(modifier = Modifier.weight(3f),
-            contentAlignment = Alignment.Center) {
-            PlayButton(shouldAnnounce = shouldAnnounce, onShouldAnnounceChange = {newValue ->
-                shouldAnnounce = newValue
-            })
-        }
-
     }
+    Box(modifier = Modifier
+        .wrapContentSize()
+        .background(color = Color(0xFFFFEFD0))) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(22.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .paint(
+                    painter = painterResource(id = currentImage),
+                    contentScale = ContentScale.Crop
+                ),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Box(
+                modifier = Modifier
+                    .weight(7f)
+                    .padding(0.dp, 80.dp, 0.dp, 0.dp)
+                //,            contentAlignment = Alignment.Center)
+            ) {
+                FormattedTime(localTime.hour, localTime.minute)
+            }
+            Box(
+                modifier = Modifier.weight(3f),
+                contentAlignment = Alignment.Center
+            ) {
+                PlayButton(shouldAnnounce = shouldAnnounce, onShouldAnnounceChange = { newValue ->
+                    shouldAnnounce = newValue
+                })
+            }
+
+        }
     }
 
     Announcer(

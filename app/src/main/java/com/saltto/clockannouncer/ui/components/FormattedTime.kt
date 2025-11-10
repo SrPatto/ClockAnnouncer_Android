@@ -19,7 +19,7 @@ fun FormattedTime(hour: Int, minute: Int){
     Text(text = Time,
         fontFamily = Digital_play,
         fontWeight = FontWeight.Normal,
-        fontSize = 90.sp,
+        fontSize = 80.sp,
         letterSpacing = 4.sp,
         color = Color (0xFFFFEFD0)
 
